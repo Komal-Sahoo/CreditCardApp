@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creditly — Credit Card Bill & Rewards</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bodoni-moda@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bodoni-moda@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<style>
+  :root {
+    --bg: #F6F0E6;
+    --surface: #FFFCF6;
+    --ink: #221E18;
+    --muted: #776E62;
+    --line: #E7DDCC;
+    --accent: #D9622B;
+    --accent-soft: #EC8A55;
+    --accent-tint: #FBE6D8;
+    --sage: #8C9C78;
+    --sage-tint: #E9EEDF;
+    --serif: "Bodoni Moda", Georgia, "Times New Roman", serif;
+    --sans: "Inter", -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- Top strip ---------- */
+  .strip {
+    background: var(--accent-tint);
+    color: #8A4A26;
+    font-size: 13px;
+    text-align: center;
+    padding: 8px 16px;
+    letter-spacing: .01em;
+  }
+  .strip b { color: var(--accent); font-weight: 600; letter-spacing: .06em; }
+
+  /* ---------- Nav ---------- */
+  nav {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 32px;
+  }
+  .logo { font-family: var(--serif); font-size: 26px; font-weight: 600; letter-spacing: -.01em; }
+  .logo span { color: var(--accent); }
+  .links { display: flex; gap: 34px; font-size: 15px; color: var(--muted); }
+  .links a { color: inherit; text-decoration: none; }
+  .links a:hover { color: var(--ink); }
+  .btn {
+    font-family: var(--sans); font-weight: 600; font-size: 15px;
+    border: none; cursor: pointer;
+    background: var(--accent); color: #fff;
+    padding: 12px 24px; border-radius: 999px;
+    box-shadow: 0 8px 22px -10px rgba(217, 98, 43, .7);
+    transition: transform .15s ease, background .15s ease;
+  }
+  .btn:hover { background: #C4551F; transform: translateY(-1px); }
+  .btn.ghost {
+    background: transparent; color: var(--ink);
+    border: 1px solid var(--line); box-shadow: none;
+  }
+  .btn.ghost:hover { background: var(--surface); }
+
+  /* ---------- Hero ---------- */
+  .hero { text-align: center; padding: 56px 24px 40px; }
+  .eyebrow {
+    font-size: 13px; letter-spacing: .32em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 22px;
+  }
+  h1 {
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(44px, 7vw, 84px); line-height: 1.02; letter-spacing: -.02em;
+  }
+  h1 .mark {
+    display: inline-block; font-style: italic;
+    background: var(--accent-soft);
+    padding: 0 22px 6px; margin-top: 6px;
+    clip-path: polygon(2% 0, 100% 3%, 98% 100%, 0 96%);
+  }
+  .hero p {
+    max-width: 560px; margin: 26px auto 30px;
+    font-size: 18px; color: var(--muted);
+  }
+
+  /* ---------- Stat cards ---------- */
+  .stats {
+    max-width: 1200px; margin: 0 auto; padding: 0 32px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+  }
+  .stat {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 22px; padding: 22px 26px;
+    box-shadow: 0 10px 30px -22px rgba(80, 50, 20, .35);
+  }
+  .stat small { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .stat div { font-family: var(--serif); font-size: 38px; margin-top: 6px; }
+  .stat div em { color: var(--accent); font-style: normal; }
+
+  /* ---------- App section ---------- */
+  .app {
+    max-width: 1200px; margin: 70px auto 0; padding: 0 32px;
+    display: grid; grid-template-columns: 1.05fr 1fr; gap: 28px; align-items: start;
+  }
+  .panel {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 26px; padding: 30px;
+    box-shadow: 0 14px 40px -30px rgba(80, 50, 20, .4);
+  }
+  .panel + .panel { margin-top: 24px; }
+  .panel h2 { font-family: var(--serif); font-weight: 400; font-size: 28px; margin-bottom: 4px; }
+  .panel h2 em { color: var(--accent); }
+  .panel .sub { color: var(--muted); font-size: 14px; margin-bottom: 22px; }
+  .step {
+    display: inline-block; font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 8px; font-weight: 600;
+  }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field.full { grid-column: 1 / -1; }
+  label { font-size: 13px; color: var(--muted); font-weight: 500; }
+  input {
+    font-family: var(--sans); font-size: 15px; color: var(--ink);
+    background: var(--bg); border: 1px solid var(--line);
+    border-radius: 12px; padding: 12px 14px; outline: none;
+    transition: border .15s, background .15s;
+  }
+  input:focus { border-color: var(--accent-soft); background: #fff; }
+
+  /* Category chips */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .chip {
+    font-family: var(--sans); font-size: 13px; cursor: pointer;
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+    padding: 8px 14px; border-radius: 999px; transition: all .15s;
+  }
+  .chip small { color: var(--muted); margin-left: 4px; }
+  .chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .chip.active small { color: #FFE3D2; }
+  .row { display: flex; gap: 12px; }
+  .row input { flex: 1; }
+
+  /* Messages */
+  .msg { font-size: 14px; margin-top: 12px; min-height: 20px; }
+  .msg.ok { color: #5D7146; }
+  .msg.err { color: #B5432A; }
+  .msg.warn { color: #B0691C; }
+
+  /* Transactions list */
+  .txns { list-style: none; margin-top: 16px; }
+  .txns li {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 0; border-top: 1px dashed var(--line); font-size: 15px;
+  }
+  .tag {
+    font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+    background: var(--sage-tint); color: #5D7146; padding: 4px 10px; border-radius: 999px;
+  }
+  .tag.no { background: var(--accent-tint); color: #A8481E; }
+  .pts { color: var(--muted); font-size: 13px; margin-left: 8px; }
+  .empty { color: var(--muted); font-size: 14px; padding: 10px 0; font-style: italic; }
+
+  /* ---------- Card visual ---------- */
+  .cc {
+    position: relative; overflow: hidden;
+    border-radius: 24px; padding: 28px; height: 220px;
+    background: linear-gradient(135deg, #FFF6EC 0%, #F8D9C1 55%, #EFA67C 100%);
+    border: 1px solid #EFD3BC;
+    box-shadow: 0 24px 50px -28px rgba(160, 70, 20, .55);
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .cc::after {
+    content: ""; position: absolute; right: -60px; top: -60px;
+    width: 220px; height: 220px; border-radius: 50%;
+    background: rgba(255, 255, 255, .35);
+  }
+  .cc .top { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 1; }
+  .cc .brand { font-family: var(--serif); font-size: 22px; }
+  .chipimg {
+    width: 42px; height: 32px; border-radius: 7px;
+    background: linear-gradient(135deg, #E9D3A7, #CFAE72);
+  }
+  .cc .num { font-size: 21px; letter-spacing: .14em; font-weight: 500; position: relative; z-index: 1; }
+  .cc .bottom { display: flex; justify-content: space-between; font-size: 13px; position: relative; z-index: 1; }
+  .cc .bottom small { display: block; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: #8A5A3C; }
+
+  /* Usage meter */
+  .meter { margin-top: 22px; }
+  .meter .lbl { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .bar { height: 10px; background: var(--bg); border-radius: 999px; overflow: hidden; border: 1px solid var(--line); }
+  .bar span { display: block; height: 100%; width: 0; background: var(--sage); border-radius: 999px; transition: width .4s ease, background .3s; }
+  .bar span.high { background: var(--accent); }
+
+  .mini { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+  .mini div { background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+  .mini small { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .mini b { display: block; font-family: var(--serif); font-weight: 400; font-size: 26px; }
+
+  /* ---------- Statement ---------- */
+  .statement { display: none; }
+  .statement.show { display: block; animation: rise .4s ease; }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .st-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; }
+  .st-head small { color: var(--muted); font-size: 13px; }
+  .line {
+    display: flex; justify-content: space-between; padding: 9px 0;
+    font-size: 15px; border-bottom: 1px solid var(--line);
+  }
+  .line span:first-child { color: var(--muted); }
+  .line.minus span:last-child { color: #5D7146; }
+  .line.plus span:last-child { color: #B5432A; }
+  .totals { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+  .total-box { border-radius: 18px; padding: 16px 18px; }
+  .total-box.main { background: var(--accent-tint); }
+  .total-box.alt { background: var(--sage-tint); }
+  .total-box small { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .total-box b { display: block; font-family: var(--serif); font-weight: 400; font-size: 30px; }
+  .note { font-size: 13px; color: var(--muted); margin-top: 14px; font-style: italic; }
+
+  footer {
+    text-align: center; color: var(--muted); font-size: 13px;
+    padding: 60px 24px 40px;
+  }
+  footer span { font-family: var(--serif); font-style: italic; color: var(--ink); font-size: 15px; }
+
+  @media (max-width: 900px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .app { grid-template-columns: 1fr; }
+    .links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="strip">
+  <b>CREDITLY</b> &nbsp;Bill generator &middot; Reward points tracker &middot; Java mini project
+</div>
+
+<nav>
+  <div class="logo">creditly<span>.</span></div>
+  <div class="links">
+    <a href="#app">Generator</a>
+    <a href="#rules">Rules</a>
+    <a href="#statement">Statement</a>
+  </div>
+  <a href="#app"><button class="btn">Get started</button></a>
+</nav>
+
+<section class="hero">
+  <div class="eyebrow">A smarter way to bill</div>
+  <h1>Your card bill,<br><span class="mark">beautifully clear.</span></h1>
+  <p>Enter your card details, add this month's purchases, earn reward points and get a complete statement in seconds.</p>
+  <a href="#app"><button class="btn">Generate my bill</button></a>
+</section>
+
+<section class="stats" id="rules">
+  <div class="stat"><small>Interest per month</small><div>3.5<em>%</em></div></div>
+  <div class="stat"><small>GST on charges</small><div>18<em>%</em></div></div>
+  <div class="stat"><small>Late payment fee</small><div><em>₹</em>500</div></div>
+  <div class="stat"><small>Value per point</small><div><em>₹</em>0.25</div></div>
+</section>
+
+<section class="app" id="app">
+  <!-- LEFT: inputs -->
+  <div>
+    <div class="panel">
+      <span class="step">Step 01</span>
+      <h2>Card <em>details</em></h2>
+      <p class="sub">Last month's balance and the payment you made this cycle.</p>
+      <div class="grid2">
+        <div class="field full"><label>Card holder name</label><input id="name" value="Rahul Sharma"></div>
+        <div class="field full"><label>16-digit card number</label><input id="number" maxlength="16" value="4532123456789012"></div>
+        <div class="field"><label>Credit limit (₹)</label><input id="limit" type="number" value="50000"></div>
+        <div class="field"><label>Previous balance (₹)</label><input id="prev" type="number" value="8000"></div>
+        <div class="field full"><label>Payment made (₹)</label><input id="pay" type="number" value="300"></div>
+      </div>
+      <div class="msg" id="cardMsg"></div>
+    </div>
+
+    <div class="panel">
+      <span class="step">Step 02</span>
+      <h2>Add <em>purchases</em></h2>
+      <p class="sub">Pick a category. Points are earned per ₹100 spent.</p>
+      <div class="chips" id="chips"></div>
+      <div class="row">
+        <input id="amount" type="number" placeholder="Amount in ₹">
+        <button class="btn" onclick="addPurchase()">Add</button>
+      </div>
+      <div class="msg" id="txnMsg"></div>
+      <ul class="txns" id="txns"><li class="empty">No purchases yet.</li></ul>
+    </div>
+
+    <div class="panel">
+      <span class="step">Step 03</span>
+      <h2>Redeem <em>points</em></h2>
+      <p class="sub">Each point is worth ₹0.25 off your bill.</p>
+      <div class="row">
+        <input id="redeem" type="number" placeholder="Points to redeem" value="0">
+        <button class="btn ghost" onclick="redeemPoints()">Redeem</button>
+      </div>
+      <div class="msg" id="redeemMsg"></div>
+    </div>
+  </div>
+
+  <!-- RIGHT: card + statement -->
+  <div>
+    <div class="panel">
+      <div class="cc">
+        <div class="top"><div class="brand">creditly</div><div class="chipimg"></div></div>
+        <div class="num" id="ccNum">XXXX XXXX XXXX 9012</div>
+        <div class="bottom">
+          <div><small>Card holder</small><span id="ccName">Rahul Sharma</span></div>
+          <div style="text-align:right"><small>Limit</small><span id="ccLimit">₹50,000</span></div>
+        </div>
+      </div>
+
+      <div class="meter">
+        <div class="lbl"><span>Credit used</span><span id="usedPct">0%</span></div>
+        <div class="bar"><span id="usedBar"></span></div>
+      </div>
+
+      <div class="mini">
+        <div><small>Reward points</small><b id="ptsBox">0</b></div>
+        <div><small>Available limit</small><b id="availBox">₹0</b></div>
+      </div>
+
+      <button class="btn" style="width:100%; margin-top:22px" onclick="generate()">Generate statement</button>
+    </div>
+
+    <div class="panel statement" id="statement">
+      <div class="st-head">
+        <h2>Your <em>statement</em></h2>
+        <small id="stDue"></small>
+      </div>
+      <div id="stLines"></div>
+      <div class="totals">
+        <div class="total-box main"><small>Total due</small><b id="stTotal"></b></div>
+        <div class="total-box alt"><small>Minimum due</small><b id="stMin"></b></div>
+      </div>
+      <p class="note">Paying only the minimum due attracts 3.5% monthly interest on the remaining balance.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>creditly.</span> &nbsp;&middot;&nbsp; Credit Card Bill Generator with Reward Points Tracker
+</footer>
+
+<script>
+  // Same rules as the Java program
+  const CATEGORIES = { DINING: 5, TRAVEL: 4, GROCERY: 2, FUEL: 0, SHOPPING: 1 };
+  const INTEREST = 0.035, LATE_FEE = 500, GST = 0.18, POINT_VALUE = 0.25;
+
+  let selected = "DINING";
+  let purchases = [];      // { category, amount, points, ok }
+  let rewardPoints = 0;
+  let rewardCredit = 0;
+
+  const $ = id => document.getElementById(id);
+  const money = n => "₹" + n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const val = id => parseFloat($(id).value) || 0;
+
+  // Build category chips
+  Object.entries(CATEGORIES).forEach(([cat, pts]) => {
+    const b = document.createElement("button");
+    b.className = "chip" + (cat === selected ? " active" : "");
+    b.innerHTML = cat.charAt(0) + cat.slice(1).toLowerCase() + `<small>${pts} pts</small>`;
+    b.onclick = () => {
+      selected = cat;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      b.classList.add("active");
+    };
+    $("chips").appendChild(b);
+  });
+
+  function show(id, text, type) {
+    $(id).textContent = text;
+    $(id).className = "msg " + type;
+  }
+
+  function validateCard() {
+    if (!/^\d{16}$/.test($("number").value.trim())) {
+      show("cardMsg", "Card number must be exactly 16 digits.", "err"); return false;
+    }
+    if (val("limit") <= 0 || val("prev") < 0 || val("pay") < 0) {
+      show("cardMsg", "Limit, balance and payment cannot be negative.", "err"); return false;
+    }
+    show("cardMsg", "", "");
+    return true;
+  }
+
+  const totalPurchases = () => purchases.filter(p => p.ok).reduce((s, p) => s + p.amount, 0);
+  const outstanding = () => val("prev") - val("pay") + totalPurchases();
+
+  function addPurchase() {
+    if (!validateCard()) return;
+    const amount = val("amount");
+    if (amount <= 0) { show("txnMsg", "Amount must be positive.", "err"); return; }
+
+    const available = val("limit") - outstanding();
+    if (amount > available) {
+      purchases.push({ category: selected, amount, points: 0, ok: false });
+      show("txnMsg", `Declined: credit limit exceeded (available ${money(available)}).`, "err");
+    } else {
+      const points = Math.floor(amount / 100) * CATEGORIES[selected];
+      rewardPoints += points;
+      purchases.push({ category: selected, amount, points, ok: true });
+      if (outstanding() >= 0.8 * val("limit")) {
+        show("txnMsg", `Approved! +${points} points. Warning: over 80% of your limit is used.`, "warn");
+      } else {
+        show("txnMsg", `Approved! +${points} reward points.`, "ok");
+      }
+    }
+    $("amount").value = "";
+    renderList();
+    refresh();
+  }
+
+  function redeemPoints() {
+    const pts = parseInt($("redeem").value) || 0;
+    if (pts < 0 || pts > rewardPoints) {
+      show("redeemMsg", `Only ${rewardPoints} points available.`, "err"); return;
+    }
+    rewardPoints -= pts;
+    rewardCredit += pts * POINT_VALUE;
+    show("redeemMsg", `${pts} points redeemed. ${money(pts * POINT_VALUE)} credited to your bill.`, "ok");
+    $("redeem").value = 0;
+    refresh();
+  }
+
+  function renderList() {
+    if (!purchases.length) { $("txns").innerHTML = '<li class="empty">No purchases yet.</li>'; return; }
+    $("txns").innerHTML = purchases.map(p => `
+      <li>
+        <span>${p.category.charAt(0) + p.category.slice(1).toLowerCase()}
+          <span class="pts">${p.ok ? "+" + p.points + " pts" : ""}</span></span>
+        <span>${money(p.amount)} &nbsp;<span class="tag ${p.ok ? "" : "no"}">${p.ok ? "Approved" : "Declined"}</span></span>
+      </li>`).join("");
+  }
+
+  function refresh() {
+    const num = $("number").value.trim();
+    $("ccNum").textContent = "XXXX XXXX XXXX " + (num.length >= 4 ? num.slice(-4) : "0000");
+    $("ccName").textContent = $("name").value || "Card Holder";
+    $("ccLimit").textContent = "₹" + val("limit").toLocaleString("en-IN");
+
+    const used = Math.max(0, outstanding() - rewardCredit);
+    const pct = val("limit") > 0 ? Math.min(100, used / val("limit") * 100) : 0;
+    $("usedPct").textContent = pct.toFixed(0) + "%";
+    $("usedBar").style.width = pct + "%";
+    $("usedBar").className = pct >= 80 ? "high" : "";
+    $("ptsBox").textContent = rewardPoints;
+    $("availBox").textContent = "₹" + Math.max(0, val("limit") - used).toLocaleString("en-IN", { maximumFractionDigits: 0 });
+  }
+
+  function generate() {
+    if (!validateCard()) return;
+    const prev = val("prev"), pay = val("pay"), purch = totalPurchases();
+    const carried = prev - pay;
+    const lastMinDue = Math.max(200, prev * 0.05);
+
+    const interest = Math.max(0, carried) * INTEREST;
+    const lateFee = (prev > 0 && pay < lastMinDue) ? LATE_FEE : 0;
+    const gst = (interest + lateFee) * GST;
+    const totalDue = Math.max(0, carried + purch - rewardCredit + interest + lateFee + gst);
+    const minDue = Math.min(totalDue, Math.max(200, totalDue * 0.05));
+
+    const due = new Date(); due.setDate(due.getDate() + 20);
+    $("stDue").textContent = "Due " + due.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+
+    const rows = [
+      ["Previous balance", prev, ""],
+      ["Payment made", -pay, "minus"],
+      ["New purchases", purch, ""],
+      ["Reward credit", -rewardCredit, "minus"],
+      ["Interest (3.5%)", interest, "plus"],
+      ["Late fee", lateFee, "plus"],
+      ["GST (18%)", gst, "plus"],
+    ];
+    $("stLines").innerHTML = rows.map(([k, v, c]) =>
+      `<div class="line ${c}"><span>${k}</span><span>${v < 0 ? "− " : ""}${money(Math.abs(v))}</span></div>`).join("");
+    $("stTotal").textContent = money(totalDue);
+    $("stMin").textContent = money(minDue);
+
+    $("statement").classList.add("show");
+    $("statement").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  ["name", "number", "limit", "prev", "pay"].forEach(id => $(id).addEventListener("input", refresh));
+  refresh();
+</script>
+</body>
+</html>

@@ -1,2 +1,15 @@
-# CreditCardApp
-A console-based Java application that simulates a monthly credit card bill. It validates card details, checks purchases against the credit limit, awards category-based reward points, allows redemption, and calculates interest, late fee, GST, total due and minimum due. Built using OOP, custom exceptions, interfaces, enums and multithreading.
+# Credit Card Bill Generator with Reward Points Tracker
+
+A Java web app that generates a monthly credit card bill: credit limit checks,
+category-based reward points, points redemption, interest, late fee, GST,
+total due and minimum due.
+
+- `CreditCardApp.java` – backend (Java built-in HttpServer, no libraries)
+- `CreditCardBill.html` – frontend
+
+## Run locally
+```
+javac CreditCardApp.java
+java CreditCardApp
+```
+Then open http://localhost:8080
