@@ -1,12 +1,16 @@
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.UnsupportedEncodingException;
 import java.io.OutputStream;
 import java.net.InetSocketAddress;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Locale;
@@ -168,9 +172,9 @@ public class CreditCardApp {
 
     // GET /  ->  sends CreditCardBill.html from the same folder
     static void servePage(HttpExchange ex) throws IOException {
-        Path page = Path.of("CreditCardBill.html");
+        Path page = Paths.get("CreditCardBill.html");
         if (Files.exists(page)) {
-            send(ex, 200, "text/html", Files.readString(page));
+            send(ex, 200, "text/html", new String(Files.readAllBytes(page), StandardCharsets.UTF_8));
         } else {
             send(ex, 404, "text/plain", "CreditCardBill.html not found. Keep it in the same folder as CreditCardApp.java.");
         }
@@ -180,7 +184,7 @@ public class CreditCardApp {
     static void handleBill(HttpExchange ex) throws IOException {
         if (ex.getRequestMethod().equals("OPTIONS")) { send(ex, 204, "text/plain", ""); return; }
 
-        Map<String, String> p = parseForm(new String(ex.getRequestBody().readAllBytes(), StandardCharsets.UTF_8));
+        Map<String, String> p = parseForm(readBody(ex.getRequestBody()));
         StringBuilder json = new StringBuilder("{");
 
         try {
@@ -237,9 +241,27 @@ public class CreditCardApp {
         for (String pair : body.split("&")) {
             String[] kv = pair.split("=", 2);
             if (kv.length == 2)
-                map.put(URLDecoder.decode(kv[0], StandardCharsets.UTF_8), URLDecoder.decode(kv[1], StandardCharsets.UTF_8));
+                map.put(decode(kv[0]), decode(kv[1]));
         }
         return map;
+    }
+
+    // Works on Java 8 (URLDecoder.decode(String, Charset) needs Java 10+)
+    static String decode(String s) {
+        try {
+            return URLDecoder.decode(s, "UTF-8");
+        } catch (UnsupportedEncodingException e) {
+            return s;
+        }
+    }
+
+    // Works on Java 8 (InputStream.readAllBytes needs Java 9+)
+    static String readBody(InputStream in) throws IOException {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        byte[] buf = new byte[4096];
+        int n;
+        while ((n = in.read(buf)) != -1) out.write(buf, 0, n);
+        return new String(out.toByteArray(), StandardCharsets.UTF_8);
     }
 
     static double num(Map<String, String> p, String key) {
