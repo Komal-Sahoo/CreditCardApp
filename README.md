@@ -5,7 +5,7 @@ category-based reward points, points redemption, interest, late fee, GST,
 total due and minimum due.
 
 - `CreditCardApp.java` – backend (Java built-in HttpServer, no libraries)
-- `CreditCardBill.html` – frontend
+- `CreditCardBill.html` – frontend; it sends every action to `POST /api/bill` and shows what the Java backend calculates
 
 ## Run locally
 ```
